@@ -93,3 +93,5 @@ htmlcov/
 celerybeat-schedule
 celerybeat.pid
 test-nginx.conf
+
+erp-roybrains-env

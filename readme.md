@@ -53,6 +53,26 @@ After activation, your terminal should show `(venv)`.
 
 Make sure Python **3.14+** is installed, then run:
 
+For Local Development Comment out the following packages from ```requirements.txt```
+
+```
+# psycopg[c]==3.2.12
+psycopg==3.2.12
+psycopg-binary==3.2.12
+```
+
+And for Production (Docker) Comment out the following packages from ```requirements.txt```
+
+```
+psycopg[c]==3.2.12
+# psycopg==3.2.12
+# psycopg-binary==3.2.12
+```
+
+> **Important** 👉🏽 For docker build test or production only supported version of psycopg is `psycopg[c]==3.2.12` for now.
+
+After choosing right version of packages for development and production you can run the following command to install the required packages.
+
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
@@ -88,42 +108,94 @@ Create a `.env` file in the project root using the following template:
 ### `.env.example`
 
 ```env
-ENVIRONMENT="PRODUCTION" # PRODUCTION or DEVELOPMENT
+ENVIRONMENT="PRODUCTION" # PRODUCTION OR DEVELOPMENT
 
-# Hosts
-# Single: example.com
-# Multiple: example.com,learn.example.com
+# APP SECRET
+APP_SECRET=ajfnbalenflwkrmpomvg;lwrmgv;ladmvlkndlkvwnrlkgnlksndv.krnbkwrntbjjlnkr
+
+# hosts
+# allow single host: example.com and for multiple hosts: example.com,learn.example.com
 ALLOWED_HOSTS=example.com
-
-# CSRF Trusted Origins
-# Single: https://example.com
-# Multiple: https://learn.example.com,https://example.com
+# allow single CSRF_TRUSTED_ORIGINS: https://learn.example.com and for multiple hosts: https://learn.example.com,https://example.com
 CSRF_TRUSTED_ORIGINS=https://learn.example.com,https://example.com
 
 # database type
 DB_TYPE="LOCAL" # LOCAL or REMOTE
 
-# Database (PostgreSQL)
+# database
 DB_URL=ep-ad-df-182938-pooler.asp-southeast-2.aws.neon.tech
 DB_PASS=akjncadlcoirv
 DB_USER=admin_mk
 DB_NAME=root-db
 DB_PORT=5432
 
-# AWS Credentials
-AWS_ACCESS_KEY_ID=adcdadsvwvraefefefwr
-AWS_SECRET_ACCESS_KEY=acfav/swrvrfvadvrgthrtsdvfgetgh
+# STORAGE PROVIDER
+STORAGE_PROVIDER=AZURE # AZURE Or S3
 
-# S3 Configuration
+# aws key
+AWS_ACCESS_KEY_ID=lksamnSKFAMNELKFNMLA
+AWS_SECRET_ACCESS_KEY=acfaAMDFLAKMFNLgthrtsdvfgetgh
+
+# s3 bucket
 AWS_STORAGE_BUCKET_NAME=example-bucket
 AWS_S3_REGION_NAME=ap-south-1
 AWS_S3_SIGNATURE_VERSION=s3v4
 AWS_QUERYSTRING_EXPIRE=3600
-AWS_S3_CUSTOM_DOMAIN=ajhbcakdhbckdbjv.cloudfront.net
+AWS_S3_CUSTOM_DOMAIN=ajhbcakdhadfaefkdbjv.cloudfront.net # aws s3 bucket domain or cloudfront domain connected with s3 bucket
 AWS_LOCATION=static
+
+# Azure Blob
+AZURE_STORAGE_ACCOUNT_NAME=storageaccountname
+AZURE_BLOB_CONTAINER_NAME=BLOB-CONTAINER-NAME
+AZURE_STORAGE_ACCOUNT_KEY=LKDMAEMFKLADMKDMVLADNVL
+AZURE_FOLDER_STATIC_LOCATION=static
+AZURE_FOLDER_MEDIA_LOCATION=media
+AZURE_STORAGE_CUSTOM_DOMAIN=storageaccountname.blob.core.windows.net
 ```
 
 > ⚠️ **Important:** Never commit your real `.env` file to GitHub.
+
+You have two options to choose which is also recommended in production deployment. Select the storage api between `AZURE` or `S3`
+
+```
+# An example to set S3 compatible api
+STORAGE_PROVIDER=S3
+```
+
+If you select `STORAGE_PROVIDER=S3` then you only need to set the values of the following environment variables in **.env** file:
+
+```
+# aws key
+AWS_ACCESS_KEY_ID=lksamnSKFAMNELKFNMLA
+AWS_SECRET_ACCESS_KEY=acfaAMDFLAKMFNLgthrtsdvfgetgh
+
+# s3 bucket
+AWS_STORAGE_BUCKET_NAME=example-bucket
+AWS_S3_REGION_NAME=ap-south-1
+AWS_S3_SIGNATURE_VERSION=s3v4
+AWS_QUERYSTRING_EXPIRE=3600
+AWS_S3_CUSTOM_DOMAIN=ajhbcakdhadfaefkdbjv.cloudfront.net # aws s3 bucket domain or cloudfront domain connected with s3 bucket
+AWS_LOCATION=static
+```
+
+Or if you have choosen Azure Blob Storage and Container `STORAGE_PROVIDER=AZURE`, then you only need to set the values of the following environment variables in **.env** file:
+
+```
+# Azure Blob
+AZURE_STORAGE_ACCOUNT_NAME=storageaccountname
+AZURE_BLOB_CONTAINER_NAME=BLOB-CONTAINER-NAME
+AZURE_STORAGE_ACCOUNT_KEY=LKDMAEMFKLADMKDMVLADNVL
+AZURE_FOLDER_STATIC_LOCATION=static
+AZURE_FOLDER_MEDIA_LOCATION=media
+AZURE_STORAGE_CUSTOM_DOMAIN=storageaccountname.blob.core.windows.net
+```
+
+>  #### 👉🏽 **Note:** You need to set if the database is `LOCAL` or `REMOTE` if you set the value `REMOTE` it means you the connection requires SSL which is common for remote databases.
+
+```
+# database type
+DB_TYPE="LOCAL" # LOCAL or REMOTE
+```
 
 ---
 
@@ -175,6 +247,16 @@ DATABASES = {
 ```
 
 Use this only in development mode.
+
+But to control the **Production** or **Development** database you can always set it by configuring in:
+
+### `.env`
+
+```
+ENVIRONMENT="PRODUCTION" # PRODUCTION OR DEVELOPMENT
+```
+
+> `PRODUCTION` value will run database in production mode and `DEVELOPMENT` will be responsible for development mode
 
 ---
 

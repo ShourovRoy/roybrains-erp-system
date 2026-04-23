@@ -157,14 +157,14 @@ AZURE_STORAGE_CUSTOM_DOMAIN=storageaccountname.blob.core.windows.net
 
 You have two options to choose which is also recommended in production deployment. Select the storage api between `AZURE` or `S3`
 
-```
+```env
 # An example to set S3 compatible api
 STORAGE_PROVIDER=S3
 ```
 
 If you select `STORAGE_PROVIDER=S3` then you only need to set the values of the following environment variables in **.env** file:
 
-```
+```env
 # aws key
 AWS_ACCESS_KEY_ID=lksamnSKFAMNELKFNMLA
 AWS_SECRET_ACCESS_KEY=acfaAMDFLAKMFNLgthrtsdvfgetgh
@@ -180,7 +180,7 @@ AWS_LOCATION=static
 
 Or if you have choosen Azure Blob Storage and Container `STORAGE_PROVIDER=AZURE`, then you only need to set the values of the following environment variables in **.env** file:
 
-```
+```env
 # Azure Blob
 AZURE_STORAGE_ACCOUNT_NAME=storageaccountname
 AZURE_BLOB_CONTAINER_NAME=BLOB-CONTAINER-NAME
@@ -192,7 +192,7 @@ AZURE_STORAGE_CUSTOM_DOMAIN=storageaccountname.blob.core.windows.net
 
 >  #### 👉🏽 **Note:** You need to set if the database is `LOCAL` or `REMOTE` if you set the value `REMOTE` it means you the connection requires SSL which is common for remote databases.
 
-```
+```env
 # database type
 DB_TYPE="LOCAL" # LOCAL or REMOTE
 ```
